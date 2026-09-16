@@ -17,8 +17,10 @@ import { post as hydrationMismatch } from './hydration-mismatch';
 import { post as aeoAiCitation } from './aeo-ai-citation';
 import { post as monorepoVsPolyrepo } from './monorepo-vs-polyrepo';
 import { post as serpAnalysisForAeo } from './serp-analysis-for-aeo';
+import { post as scatteredAuthGaps } from './scattered-auth-gaps';
 
 export const posts: BlogPost[] = [
+  scatteredAuthGaps,
   serpAnalysisForAeo,
   monorepoVsPolyrepo,
   aeoAiCitation,
