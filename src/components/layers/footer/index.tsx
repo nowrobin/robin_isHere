@@ -1,5 +1,6 @@
 'use client';
 import { useTranslation } from 'react-i18next';
+import ObfuscatedEmail from '@/components/ui/obfuscated-email';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -15,12 +16,7 @@ export default function Footer() {
             {t('commons.contact')}
           </a>
           <p className="mb-2">
-            <a
-              href="mailto:nowrobin3@gmail.com"
-              className="hover:text-tertiary transition-colors"
-            >
-              nowrobin3@gmail.com
-            </a>
+            <ObfuscatedEmail className="hover:text-tertiary transition-colors" />
           </p>
         </div>
         <div className="flex justify-start space-x-6 mb-4">

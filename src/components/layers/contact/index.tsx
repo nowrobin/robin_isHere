@@ -4,6 +4,7 @@ import type React from 'react';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import ObfuscatedEmail from '@/components/ui/obfuscated-email';
 import {
   Mail,
   Phone,
@@ -77,25 +78,29 @@ export default function Contact() {
 
     setIsSubmitting(true);
     setSubmitStatus('idle');
-    const formData = new FormData(e.currentTarget);
+    // await 이후에는 e.currentTarget 이 null 이 되므로 미리 잡아 둔다.
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     try {
       const response = await fetch('/api/send-email', {
         method: 'POST',
         body: formData,
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setSubmitStatus('success');
-        setIsSubmitting(false);
-        if (e.currentTarget) {
-          e.currentTarget.reset();
+        form.reset();
+      } else {
+        // 4xx/5xx 를 그냥 넘기면 사용자는 아무 반응도 못 본 채 성공한 줄 안다.
+        setSubmitStatus('error');
+        if (response.status === 429) {
+          setErrors({ message: '요청이 너무 잦습니다. 잠시 후 다시 시도해주세요' });
         }
       }
     } catch (error) {
       console.error('Network error:', error);
       setSubmitStatus('error');
+    } finally {
       setIsSubmitting(false);
     }
   };
@@ -116,7 +121,9 @@ export default function Contact() {
     {
       icon: <Mail className="w-6 h-6" />,
       label: t('contactInfo.email'),
-      value: 'nowrobin3@gmail.com',
+      value: (
+        <ObfuscatedEmail className="text-tertiary hover:text-quaternary transition-colors" />
+      ),
     },
     {
       icon: <Phone className="w-6 h-6" />,
@@ -212,6 +219,24 @@ export default function Contact() {
             viewport={{ once: true }}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/*
+                허니팟: 사람에게는 보이지 않는 필드.
+                봇은 폼의 모든 input 을 채우는 경향이 있어, 값이 들어오면 서버가 조용히 버린다.
+                display:none 대신 화면 밖으로 밀어 두는 편이 더 잘 걸린다.
+              */}
+              <div
+                aria-hidden="true"
+                className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden"
+              >
+                <label htmlFor="company">Company (leave empty)</label>
+                <input
+                  id="company"
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}

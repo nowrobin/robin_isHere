@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# 값이 없는 템플릿은 커밋한다 — 어떤 변수가 필요한지 기록용
+!.env.example
 
 # vercel
 .vercel
