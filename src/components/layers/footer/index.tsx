@@ -1,5 +1,6 @@
 'use client';
 import { useTranslation } from 'react-i18next';
+import Link from 'next/link';
 import ObfuscatedEmail from '@/components/ui/obfuscated-email';
 
 export default function Footer() {
@@ -28,6 +29,12 @@ export default function Footer() {
           >
             GitHub
           </a>
+          <Link
+            href="/blog"
+            className="text-quaternary hover:text-tertiary transition-colors"
+          >
+            Blog
+          </Link>
           <a
             href="https://velog.io/@nowrobin/posts"
             target="_blank"

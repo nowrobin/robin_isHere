@@ -29,7 +29,7 @@ export const commonKo = {
   activities: '경험 & 활동',
   language: '어학 능력',
   education: '학력',
-  velog: '블로그 방문하기',
+  blog: '블로그 보기',
   github: '깃헙 둘러보기',
 };
 export default commonKo;

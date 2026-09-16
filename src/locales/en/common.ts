@@ -28,7 +28,7 @@ export const commonEn = {
   activities: 'Experience & Activities',
   language: 'Languages',
   education: 'Education',
-  velog: 'visit Blog',
+  blog: 'Read Blog',
   github: 'visit Github',
 };
 
