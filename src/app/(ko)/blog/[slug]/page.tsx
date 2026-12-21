@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { posts, getPostBySlug } from '@/data/posts';
+import { jsonLd } from '@/lib/json-ld';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_VERCEL_URL?.replace(/\/$/, '') ||
@@ -99,16 +100,16 @@ export default async function BlogPostPage({
     <main id="main" lang="ko" className="text-primaryColor">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbStructuredData) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleStructuredData) }}
       />
       {faqStructuredData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(faqStructuredData) }}
         />
       )}
 

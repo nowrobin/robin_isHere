@@ -27,7 +27,7 @@ const ContactSchema = z.object({
     .regex(/^[0-9+\-\s()]+$/, 'invalid phone'),
   message: z.string().trim().min(10, 'message too short').max(5000),
   // 허니팟: 사람에게는 보이지 않는 필드. 채워져 있으면 봇이다.
-  // 여기서 반려하면 400 응답이 "company 가 함정"이라고 알려주는 셈이라,
+  // (폼 필드 이름은 hp_extra) 여기서 반려하면 400 응답이 "이 필드가 함정"이라고 알려주는 셈이라,
   // 스키마는 통과시키고 아래에서 조용히 버린다.
   company: z.string().max(200).optional(),
 });
@@ -97,7 +97,7 @@ export async function POST(req: Request) {
       email: formData.get('email'),
       phone: formData.get('phone'),
       message: formData.get('message'),
-      company: formData.get('company') ?? '',
+      company: formData.get('hp_extra') ?? '',
     });
   } catch {
     return json({ message: 'Invalid request body' }, 400);
@@ -135,7 +135,8 @@ export async function POST(req: Request) {
       // SPF/DKIM 이 깨지고 헤더 인젝션 경로가 열린다. 답장은 replyTo 로 간다.
       from: `"포트폴리오 문의" <${GMAIL_USER}>`,
       to: CONTACT_TO,
-      replyTo: `${stripCrlf(name)} <${stripCrlf(email)}>`,
+      // 문자열로 조립하면 이름에 쉼표·<주소> 를 넣어 Reply-To 를 여러 개로 만들 수 있다.
+      replyTo: { name: stripCrlf(name), address: stripCrlf(email) },
       subject: `[포트폴리오 문의] ${stripCrlf(name)}`,
       html: `
         <p><strong>이름:</strong> ${escapeHtml(name)}</p>

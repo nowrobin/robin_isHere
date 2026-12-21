@@ -24,7 +24,7 @@ export default function LocaleToggle({ locale }: { locale: Locale }) {
               hrefLang={l}
               lang={l}
               aria-label={l === 'ko' ? '한국어로 보기' : 'View in English'}
-              className="opacity-50 hover:opacity-100"
+              className="tap inline-block min-w-6 text-center opacity-50 hover:opacity-100"
             >
               {l === 'ko' ? '한' : 'EN'}
             </Link>

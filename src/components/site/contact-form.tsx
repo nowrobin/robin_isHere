@@ -5,7 +5,7 @@ import type { SiteContent } from '@/content/site';
 
 type State = 'idle' | 'sending' | 'ok' | 'fail' | 'limited';
 
-/** /api/send-email 로 보내는 문의 폼. company 는 봇을 거르는 허니팟이다. */
+/** /api/send-email 로 보내는 문의 폼. hp_extra 는 봇을 거르는 허니팟이다(자동완성이 채우지 않는 이름). */
 export default function ContactForm({ t }: { t: SiteContent['contact']['form'] }) {
   const [state, setState] = useState<State>('idle');
 
@@ -66,7 +66,7 @@ export default function ContactForm({ t }: { t: SiteContent['contact']['form'] }
         />
       </label>
       {/* 허니팟 — 사람에게는 보이지 않는다 */}
-      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <input name="hp_extra" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       <div className="flex flex-wrap items-center gap-6">
         <button

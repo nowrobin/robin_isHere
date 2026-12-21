@@ -7,7 +7,8 @@ export const alt = '블로그 글';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// 글마다 빌드 때 한 번 그려 둔다.
+// 글마다 빌드 때 한 번 그려 둔다. 없는 글 주소는 그리지 않고 404.
+export const dynamicParams = false;
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }

@@ -16,7 +16,7 @@ export default function Header({ c }: { c: SiteContent }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference text-[#f1eee7]">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-10">
-        <Link href={to('/')} className="label flex items-center gap-2" aria-label={c.meta.name}>
+        <Link href={to('/')} className="tap label -m-2 flex items-center gap-2 p-2" aria-label={c.meta.name}>
           <span className="inline-block h-2 w-2 rounded-full bg-current" />
           <span className="hidden sm:inline">{c.locale === 'ko' ? '한정욱' : 'J. HAN'}</span>
         </Link>
@@ -24,7 +24,7 @@ export default function Header({ c }: { c: SiteContent }) {
           <ul className="label flex gap-3 xs:gap-4 md:gap-8">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="ink-link">
+                <Link href={l.href} className="ink-link inline-block min-w-6 text-center">
                   {l.label}
                 </Link>
               </li>

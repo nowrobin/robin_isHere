@@ -11,6 +11,7 @@ import WorkList from '@/components/site/work-list';
 import Reveal from '@/components/site/reveal';
 import Scramble from '@/components/site/scramble';
 import ContactSection from '@/components/site/contact-section';
+import { jsonLd } from '@/lib/json-ld';
 
 export function homeMetadata(locale: Locale): Metadata {
   const c = getContent(locale);
@@ -68,7 +69,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(person) }} />
       <Header c={c} />
 
       <main id="main">

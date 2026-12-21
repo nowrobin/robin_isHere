@@ -133,6 +133,20 @@
   background-size: 100% 1px;
 }
 
+/* 터치 화면: 작은 글자 링크도 손가락으로 누르기 쉽게, 모양은 그대로 두고 누르는 영역만 넓힌다. */
+@media (pointer: coarse) {
+  .ink-link,
+  .tap {
+    position: relative;
+  }
+  .ink-link::after,
+  .tap::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+}
+
 /* 커스텀 커서가 켜진 상태에서는 기본 커서를 숨긴다(정밀 포인터에서만). */
 @media (pointer: fine) {
   html.has-cursor,

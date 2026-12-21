@@ -9,6 +9,7 @@ import { siteUrl } from '@/lib/site-url';
 import Header from '@/components/site/header';
 import Reveal from '@/components/site/reveal';
 import ContactSection from '@/components/site/contact-section';
+import { jsonLd } from '@/lib/json-ld';
 
 export function projectParams() {
   return ALL_SLUGS.map((slug) => ({ slug }));
@@ -69,7 +70,7 @@ export default function ProjectView({ locale, slug }: { locale: Locale; slug: st
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumb) }} />
       <Header c={c} />
       <main id="main" className="mx-auto max-w-[1600px] px-5 pb-28 pt-28 md:px-10 md:pt-36">
         <Link href={`${localePath(locale, '/')}#work`} className="label ink-link text-mute">
