@@ -28,7 +28,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob: https://sceokvekldkqtdriqqpo.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
-  "media-src 'self'",
+  // 프로젝트 데모 영상은 Supabase Storage 에 있다.
+  "media-src 'self' https://sceokvekldkqtdriqqpo.supabase.co",
   [
     "connect-src 'self'",
     'https://*.google-analytics.com',
@@ -70,7 +71,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // 응답 헤더로 Next 버전을 알려줄 이유가 없다.
   poweredByHeader: false,
+  experimental: {
+    // 루트 레이아웃이 언어별로 둘이라, 어디에도 안 맞는 주소의 404 는 app/global-not-found.tsx 가 그린다.
+    globalNotFound: true,
+  },
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -94,6 +100,11 @@ const nextConfig: NextConfig = {
             value: 'video/webm',
           },
         ],
+      },
+      {
+        // 자체 호스팅 폰트 파일은 이름이 바뀌지 않으니 1년 캐시.
+        source: '/fonts/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         // API 는 검색엔진·AI 크롤러가 색인할 대상이 아니다.

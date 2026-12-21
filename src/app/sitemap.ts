@@ -1,70 +1,37 @@
 import type { MetadataRoute } from 'next';
 import { posts } from '@/data/posts';
+import { ALL_SLUGS } from '@/content/site';
+import { localePath } from '@/lib/locale';
+import { siteUrl } from '@/lib/site-url';
 
-const getBaseUrl = () => {
-  if (process.env.NEXT_PUBLIC_VERCEL_URL) {
-    return process.env.NEXT_PUBLIC_VERCEL_URL.replace(/\/$/, '');
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return 'http://localhost:3000';
-};
+type Entry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = getBaseUrl();
+  const base = siteUrl();
   const now = new Date();
 
-  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  /** 한국어·영어 두 주소를 모두 싣고, 서로를 hreflang 으로 가리킨다. */
+  const both = (path: string, extra: Omit<Entry, 'url'>): Entry[] => {
+    const languages = { ko: `${base}${localePath('ko', path)}`, en: `${base}${localePath('en', path)}` };
+    return [
+      { url: languages.ko, ...extra, alternates: { languages } },
+      { url: languages.en, ...extra, alternates: { languages } },
+    ];
+  };
 
   return [
-    {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    ...blogEntries,
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/project/hmh`,
-      lastModified: now,
-      changeFrequency: 'yearly',
+    ...both('/', { lastModified: now, changeFrequency: 'monthly', priority: 1 }),
+    ...ALL_SLUGS.flatMap((slug) =>
+      both(`/project/${slug}`, { lastModified: now, changeFrequency: 'monthly', priority: 0.8 }),
+    ),
+    ...both('/contact', { lastModified: now, changeFrequency: 'yearly', priority: 0.5 }),
+    // 블로그는 한국어만 있다.
+    { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    ...posts.map((post) => ({
+      url: `${base}/blog/${post.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/project/woogyeol`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/project/sulsul`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/project/skylogix`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.7,
-    },
+    })),
   ];
 }
