@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { getPostBySlug, posts } from '@/data/posts';
 
@@ -10,15 +12,12 @@ export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-const getBaseUrl = () => {
-  if (process.env.NEXT_PUBLIC_VERCEL_URL) {
-    return process.env.NEXT_PUBLIC_VERCEL_URL.replace(/\/$/, '');
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return 'http://localhost:3000';
-};
+// 파비콘은 파일에서 바로 읽는다. 빌드 중에는 배포 주소가 아직 없거나(미리보기) 로그인으로 막혀 있어서
+// 주소로 불러오면 이미지 생성이 실패한다.
+const favicon = () =>
+  readFile(join(process.cwd(), 'public/favicon/favicon-32x32.png')).then(
+    (buf) => `data:image/png;base64,${buf.toString('base64')}`,
+  );
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
   const title = post?.title ?? '블로그';
   const description = post?.description ?? '';
-  const baseUrl = getBaseUrl();
+  const icon = await favicon();
 
   return new ImageResponse(
     (
@@ -44,7 +43,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         {/* 상단: 파비콘 + 이름 */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <img
-            src={`${baseUrl}/favicon/favicon-32x32.png`}
+            src={icon}
             width={36}
             height={36}
             style={{ borderRadius: 6 }}
