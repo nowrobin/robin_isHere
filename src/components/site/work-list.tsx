@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '@/content/site';
 import { localePath, type Locale } from '@/lib/locale';
+import { posterOf } from './lazy-video';
 
 /**
  * 편집 디자인식 작업 목록. 행에 마우스를 올리면 미리보기 카드가 커서를 따라온다.
@@ -119,6 +120,7 @@ function Preview({ project }: { project: Project }) {
         <video
           key={project.cover.src}
           src={project.cover.src}
+          poster={posterOf(project.cover.src)}
           autoPlay
           muted
           loop

@@ -10,6 +10,7 @@ import Header from '@/components/site/header';
 import Reveal from '@/components/site/reveal';
 import ContactSection from '@/components/site/contact-section';
 import { jsonLd } from '@/lib/json-ld';
+import LazyVideo from '@/components/site/lazy-video';
 
 export function projectParams() {
   return ALL_SLUGS.map((slug) => ({ slug }));
@@ -33,7 +34,7 @@ function MediaItem({ m }: { m: Media }) {
     <figure>
       <div className="overflow-hidden border border-line bg-paper-2">
         {m.kind === 'video' ? (
-          <video src={m.src} autoPlay muted loop playsInline preload="metadata" className="aspect-video w-full object-contain" />
+          <LazyVideo src={m.src} className="aspect-video w-full object-contain" />
         ) : (
           <Image src={m.src} alt={m.caption} width={1600} height={1000} className="aspect-video w-full object-contain" />
         )}
@@ -115,7 +116,7 @@ export default function ProjectView({ locale, slug }: { locale: Locale; slug: st
           {p.cover ? (
             <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
               {p.cover.kind === 'video' ? (
-                <video src={p.cover.src} autoPlay muted loop playsInline preload="metadata" className="aspect-video w-full object-contain" />
+                <LazyVideo src={p.cover.src} className="aspect-video w-full object-contain" />
               ) : (
                 <Image src={p.cover.src} alt={p.title} width={1440} height={900} priority className="aspect-video w-full object-cover" />
               )}

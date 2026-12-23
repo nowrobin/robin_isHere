@@ -50,7 +50,8 @@ export interface Project {
   stack: string[];
 }
 
-const SB = 'https://sceokvekldkqtdriqqpo.supabase.co/storage/v1/object/public/videos';
+// 영상은 public/videos 에 압축본(H.264 MP4, 1440px·30fps)과 첫 프레임 포스터(.jpg)로 둔다.
+// 예전엔 Supabase Storage 에서 캐시 없이 받아서 방문마다 수십 MB 의 egress 가 나갔다.
 
 function build(locale: Locale) {
   const t = <T,>(p: Pair<T>): T => p[locale];
@@ -313,7 +314,7 @@ function build(locale: Locale) {
       link: { href: 'https://frontend-five-sepia-55.vercel.app/', label: t({ ko: '데모', en: 'Demo' }) },
       repo: 'https://github.com/Shinhan-Hackaton-Team-HMH/frontend',
       metric: { value: t({ ko: '3인', en: '3-person' }), label: t({ ko: '팀 · 프론트엔드 담당', en: 'team · front end' }) },
-      cover: { kind: 'video', src: `${SB}/HMH_Regerate.mov`, caption: '' },
+      cover: { kind: 'video', src: '/videos/HMH_Regerate.mp4', caption: '' },
       highlights: [],
       challenges: [
         {
@@ -330,10 +331,10 @@ function build(locale: Locale) {
         },
       ],
       media: [
-        { kind: 'video', src: `${SB}/HMH_businessUpload.mov`, caption: t({ ko: '사업자등록증으로 사업자 확인', en: 'Business verification' }) },
-        { kind: 'video', src: `${SB}/HMH_deviceSelection.mov`, caption: t({ ko: '업종별 광고 매체 추천', en: 'Placement recommendations' }) },
-        { kind: 'video', src: `${SB}/HMH_AutoBudgetDistribution.mov`, caption: t({ ko: '예산 배분', en: 'Budget allocation' }) },
-        { kind: 'video', src: `${SB}/HMH_Regerate.mov`, caption: t({ ko: '광고 소재 규격·가이드라인 검사', en: 'Format and guideline checks' }) },
+        { kind: 'video', src: '/videos/HMH_businessUpload.mp4', caption: t({ ko: '사업자등록증으로 사업자 확인', en: 'Business verification' }) },
+        { kind: 'video', src: '/videos/HMH_deviceSelection.mp4', caption: t({ ko: '업종별 광고 매체 추천', en: 'Placement recommendations' }) },
+        { kind: 'video', src: '/videos/HMH_AutoBudgetDistribution.mp4', caption: t({ ko: '예산 배분', en: 'Budget allocation' }) },
+        { kind: 'video', src: '/videos/HMH_Regerate.mp4', caption: t({ ko: '광고 소재 규격·가이드라인 검사', en: 'Format and guideline checks' }) },
       ],
       stack: ['React', 'TypeScript', 'Zustand'],
     },
@@ -353,7 +354,7 @@ function build(locale: Locale) {
       link: { href: 'https://woogyeol.site/', label: 'woogyeol.site' },
       repo: 'https://github.com/team-wedding',
       metric: { value: t({ ko: '7인', en: '7-person' }), label: t({ ko: '팀 · 프론트엔드 담당', en: 'team · front end' }) },
-      cover: { kind: 'video', src: `${SB}//invitationResult.webm`, caption: '' },
+      cover: { kind: 'video', src: '/videos/invitationResult.mp4', caption: '' },
       highlights: [],
       challenges: [
         {
@@ -367,9 +368,9 @@ function build(locale: Locale) {
         },
       ],
       media: [
-        { kind: 'video', src: `${SB}//invitationCreate.webm`, caption: t({ ko: '청첩장 편집', en: 'Invitation editor' }) },
-        { kind: 'video', src: `${SB}//rsvpStat.webm`, caption: t({ ko: '참석 여부 집계', en: 'RSVP tracking' }) },
-        { kind: 'video', src: `${SB}//photoTalk.webm`, caption: t({ ko: '실시간 포토월', en: 'Live photo wall' }) },
+        { kind: 'video', src: '/videos/invitationCreate.mp4', caption: t({ ko: '청첩장 편집', en: 'Invitation editor' }) },
+        { kind: 'video', src: '/videos/rsvpStat.mp4', caption: t({ ko: '참석 여부 집계', en: 'RSVP tracking' }) },
+        { kind: 'video', src: '/videos/photoTalk.mp4', caption: t({ ko: '실시간 포토월', en: 'Live photo wall' }) },
       ],
       stack: ['React', 'TypeScript', 'React Query'],
     },
@@ -389,7 +390,7 @@ function build(locale: Locale) {
       link: { href: 'https://www.sulsul-interview.kr/', label: 'sulsul-interview.kr' },
       repo: 'https://github.com/sulsulsulsul/sulsul',
       metric: { value: '12s → 5s', label: t({ ko: '초기 빈 화면 시간', en: 'initial blank-screen time' }) },
-      cover: { kind: 'video', src: `${SB}//sulsulHero.webm`, caption: '' },
+      cover: { kind: 'video', src: '/videos/sulsulHero.mp4', caption: '' },
       highlights: [],
       challenges: [
         {
@@ -427,7 +428,7 @@ function build(locale: Locale) {
       link: { href: 'https://www.skylogixaviation.com/', label: 'skylogixaviation.com' },
       repo: 'https://github.com/nowrobin/SkyLogixAviation',
       metric: { value: t({ ko: '1개월', en: '1 month' }), label: t({ ko: '단독 개발 후 운영 중', en: 'solo build, in production' }) },
-      cover: { kind: 'video', src: `${SB}//skyLogixHero.webm`, caption: '' },
+      cover: { kind: 'video', src: '/videos/skyLogixHero.mp4', caption: '' },
       highlights: [],
       challenges: [],
       media: [

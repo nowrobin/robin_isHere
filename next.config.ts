@@ -27,9 +27,9 @@ const csp = [
   // next/font 가 폰트를 셀프호스팅하므로 외부 폰트 도메인은 필요 없다.
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https://sceokvekldkqtdriqqpo.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
-  // 프로젝트 데모 영상은 Supabase Storage 에 있다.
-  "media-src 'self' https://sceokvekldkqtdriqqpo.supabase.co",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
+  // 프로젝트 데모 영상은 public/videos 에서 직접 낸다(Supabase Storage 사용 안 함).
+  "media-src 'self'",
   [
     "connect-src 'self'",
     'https://*.google-analytics.com',
@@ -77,14 +77,6 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'sceokvekldkqtdriqqpo.supabase.co',
-        port: '',
-        pathname: '/storage/v1/object/public/**',
-      },
-    ],
   },
   async headers() {
     return [
@@ -93,13 +85,9 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: '/videos/(.*)', // public/videos 폴더 기준
-        headers: [
-          {
-            key: 'Content-Type',
-            value: 'video/webm',
-          },
-        ],
+        // public/videos: 압축한 MP4 + 포스터. 브라우저·CDN 에 30일 캐시.
+        source: '/videos/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
       },
       {
         // 자체 호스팅 폰트 파일은 이름이 바뀌지 않으니 1년 캐시.
